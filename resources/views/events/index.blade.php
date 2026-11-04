@@ -1,25 +1,57 @@
+
 @extends('layouts.app')
-
-@section('title', 'Available Events')
-
 @section('content')
 
-    <h2>Available Events</h2>
+<div class="events-container">
 
-    @foreach ($events as $event)
-        <div>
-            <h3>{{ $event['title'] }}</h3>
+    <div class="events-header">
+        <span class="events-label">CAMPUS ACTIVITIES</span>
+        <h1>Campus Events Portal</h1>
+        <p>Discover exciting events and join our campus community.</p >
+    </div>
 
-            <p>{{ $event['description'] }}</p >
+    <div class="section-heading">
+        <h2>Available Events</h2>
+        <p>Explore our upcoming campus events.</p >
+    </div>
 
-            <p>Venue: {{ $event['venue'] }}</p >
+    <div class="events-grid">
 
-           <a href="{{ route('events.show', ['event' => $event['id']]) }}">
-    View Details
-</a >
-        </div>
+        @foreach ($events as $event)
 
-        <hr>
-    @endforeach
+            <div class="event-card">
+
+                <div class="event-card-top">
+                    <span class="event-tag">CAMPUS EVENT</span>
+                    <span class="event-icon">★</span>
+                </div>
+
+                <div class="event-card-body">
+
+                    <h3>{{ $event['title'] }}</h3>
+
+                    <p class="event-description">
+                        {{ $event['description'] }}
+                    </p >
+
+                    <div class="event-venue">
+                        <span>📍</span>
+                        <span>{{ $event['venue'] }}</span>
+                    </div>
+
+                    <a href="{{ route('events.show', $event['id']) }}"
+                       class="event-button">
+                        View Details 
+                    </a >
+
+                </div>
+
+            </div>
+
+        @endforeach
+
+    </div>
+
+</div>
 
 @endsection

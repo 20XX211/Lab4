@@ -58,6 +58,6 @@
     <button type="submit">Register Now</button>
 </form>
 
-    <a href=" '/') }}">Back to Events</a >
+    <a href="{{ url('/') }}">Back to Events</a >
 
 @endsection

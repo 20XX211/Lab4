@@ -16,6 +16,6 @@
 
     <p><strong>Attendance Mode:</strong> {{ $registration['attendance_mode'] }}</p >
 
-    <a href=" '/') }}">Back to Events</a >
+    <a href="{{ url('/') }}">Back to Events</a >
 
 @endsection
