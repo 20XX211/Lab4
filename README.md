@@ -56,3 +56,58 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Lab 4: CRUD Operations Setup & Verification
+# Campus Events Management System (SSW3308 - Lab 4: CRUD Operations)
+
+A Laravel 12 web application for managing campus events and participant registrations, featuring full CRUD operations, MySQL database persistence, pessimistic locking (`lockForUpdate`), database transactions, and automated feature tests.
+
+## Environment & Tech Stack
+
+- **PHP**: 8.2+
+- **Laravel**: 12.x
+- **Database**: MySQL 8.x
+- **Frontend**: Blade Templates, Bootstrap 5.3
+
+## Features Implemented
+
+- **Events CRUD**: Create, read, update, and delete events with server-side validation and confirmation prompts.
+- **Event Registration**: Participants can register for published events with real-time remaining seat calculation.
+- **Data Integrity & Concurrency Control**:
+  - Database-level foreign key (`CASCADE` on delete) and composite unique constraint (`event_id`, `email`).
+  - Transaction-wrapped registration (`DB::transaction` + `lockForUpdate`) to prevent duplicate registrations and over-capacity bookings.
+- **Automated Feature Tests**: Comprehensive test suite covering page rendering, full CRUD lifecycle, duplicate/full-capacity rejection, and transaction rollback.
+
+## Installation & Setup Instructions
+
+1. **Clone the repository and install dependencies**:
+   `git clone <your-github-repository-url>`
+   `cd <repository-folder>`
+   `composer install`
+
+2. **Configure environment variables**:
+   `cp .env.example .env`
+   `php artisan key:generate`
+   Update the database credentials in `.env`:
+   `DB_CONNECTION=mysql`
+   `DB_HOST=127.0.0.1`
+   `DB_PORT=3306`
+   `DB_DATABASE=campus_events`
+   `DB_USERNAME=root`
+   `DB_PASSWORD=`
+
+3. **Run database migrations and seed sample data**:
+   `php artisan migrate:fresh --seed`
+
+4. **Start the local development server**:
+   `php artisan serve`
+   Visit `http://127.0.0.1:8000` in your browser.
+
+## Verification & Automated Testing
+
+- **Run Lab 4 Feature Tests**:
+  `php artisan test --filter=EventCrudTest`
+
+- **Inspect MySQL Schema & Constraints**:
+  `php artisan tinker --execute="dump(\Illuminate\Support\Facades\DB::select('SHOW CREATE TABLE events')[0]->{'Create Table'}); dump(\Illuminate\Support\Facades\DB::select('SHOW CREATE TABLE registrations')[0]->{'Create Table'});"`
+
