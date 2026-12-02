@@ -2,24 +2,41 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Event;
+use App\Models\Registration;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $statuses = [
+            'draft',
+            'published',
+            'cancelled',
+            'completed',
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($statuses as $status) {
+            Event::factory()
+                ->count(3)
+                ->create([
+                    'status' => $status,
+                ]);
+        }
+
+        Event::all()->each(function ($event) {
+            $registrationCount = fake()->numberBetween(
+                1,
+                min(5, $event->capacity)
+            );
+
+            Registration::factory()
+                ->count($registrationCount)
+                ->create([
+                    'event_id' => $event->id,
+                ]);
+        });
     }
 }
+
