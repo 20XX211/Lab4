@@ -17,7 +17,7 @@ class StoreRegistrationRequest extends FormRequest
             'event_id' => 'required|exists:events,id',
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'attendance_mode' => 'required|string|max:50',
+            'attendance_mode' => 'required|in:physical,online',
         ];
     }
 }

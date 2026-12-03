@@ -18,7 +18,7 @@ class RegistrationFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'attendance_mode' => fake()->randomElement([
                 'online',
-                'in_person',
+                'physical',
             ]),
         ];
     }

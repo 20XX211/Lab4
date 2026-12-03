@@ -10,7 +10,6 @@ class Registration extends Model
 {
     use HasFactory;
 
-  
     protected $fillable = [
         'event_id',
         'name',
@@ -18,7 +17,6 @@ class Registration extends Model
         'attendance_mode',
     ];
 
-    
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);

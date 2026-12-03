@@ -29,11 +29,15 @@
         </div>
     @endif
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            Please check your information and try again.
-        </div>
-    @endif
+    
+@if ($errors->any())
+    <div class="alert alert-danger">
+        @foreach ($errors->all() as $error)
+            <p>{{ $error }}</p >
+        @endforeach
+    </div>
+@endif
+
 
     <form method="POST" action="{{ route('registrations.store') }}">
         @csrf
@@ -58,30 +62,36 @@
             @enderror
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Attendance Mode:</label>
-            <select name="attendance_mode" class="form-select">
-                <option value="">Select Mode</option>
-                <option value="in_person"
-                    {{ old('attendance_mode') == 'in_person' ? 'selected' : '' }}>
-                    In Person
-                </option>
-                <option value="online"
-                    {{ old('attendance_mode') == 'online' ? 'selected' : '' }}>
-                    Online
-                </option>
-            </select>
-            @error('attendance_mode')
-                <span class="text-danger">{{ $message }}</span>
-            @enderror
-        </div>
+       
+<div class="mb-3">
+    <label class="form-label">Attendance Mode:</label>
+
+    <select name="attendance_mode" class="form-select">
+        <option value="">Select Mode</option>
+
+        <option value="physical"
+            {{ old('attendance_mode') == 'physical' ? 'selected' : '' }}>
+            Physical
+        </option>
+
+        <option value="online"
+            {{ old('attendance_mode') == 'online' ? 'selected' : '' }}>
+            Online
+        </option>
+    </select>
+
+    @error('attendance_mode')
+        <span class="text-danger">{{ $message }}</span>
+    @enderror
+</div>
+
 
         <button type="submit" class="btn btn-primary">
             Register Now
         </button>
     </form>
 
-    <a href=" 'events.index') }}" class="btn btn-secondary mt-3">
+    <a href="{{ route('events.index') }}" class="btn btn-secondary mt-3">
         Back to Events
     </a >
 

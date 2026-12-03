@@ -62,7 +62,7 @@ class EventCrudTest extends TestCase
             'event_id'        => $event->id,
             'name'            => 'Alice Tan',
             'email'           => 'alice@example.com',
-            'attendance_mode' => 'in-person',
+            'attendance_mode' => 'physical',
             'terms'           => '1',
         ];
 
@@ -103,7 +103,7 @@ class EventCrudTest extends TestCase
                     'event_id'        => $event->id,
                     'name'            => 'Charlie Lim',
                     'email'           => 'charlie@example.com',
-                    'attendance_mode' => 'in-person',
+                    'attendance_mode' => 'physical',
                 ]);
 
                

@@ -2,18 +2,13 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class EventPageTest extends TestCase
 {
-    /**
-     * A basic feature test example.
-     */
-    public function test_example(): void
+    public function test_events_page_loads(): void
     {
-        $response = $this->get('/');
+        $response = $this->get('/events');
 
         $response->assertStatus(200);
     }
